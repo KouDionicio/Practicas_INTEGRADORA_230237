@@ -55,6 +55,37 @@ El modelo estará compuesto por los siguientes nueve bloques:
 | **Estructura de costos** | Principales costos relacionados con el desarrollo, implementación y operación de la solución. |
 
 ---
+## 🧩 15. Business Model Canvas
+El proyecto cuenta con un **Business Model Canvas interactivo** que organiza los nueve bloques principales del modelo de negocio:
+
+1. Segmentos de clientes.
+
+2. Propuesta de valor.
+
+3. Canales.
+
+4. Relaciones con clientes.
+
+5. Fuentes de ingresos.
+
+6. Recursos clave.
+
+7. Actividades clave.
+
+8. Socios clave.
+
+9. Estructura de costos.
+
+Cada bloque explica su significado, su relación con los demás elementos y su aplicación al proyecto.
+
+El modelo contempla una posible estrategia de ingresos mediante una versión gratuita y licencias escolares de pago. Los precios, costos, alianzas y previsiones económicas son hipótesis que deberán validarse antes de considerarse resultados reales.
+
+[Vista previa del Business Model Canvas](https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/ModelBusinesCanvas/)
+
+[Abrir el Business Model Canvas interactivo](https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/ModelBusinesCanvas/)
+
+[Ver carpeta del Business Model Canvas](Practica04/)
+
 
 ## Uso de Achify
 
