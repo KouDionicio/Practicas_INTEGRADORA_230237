@@ -1,26 +1,51 @@
-# Practica 03: Business Model Canvas de Lezhin Comics
+<a name="práctica-03-business-model-canvas-de-lezhin-comics"></a>
 
-## Descripcion
+# 📊 Práctica 03: Business Model Canvas de Lezhin Comics
 
-En esta practica se selecciono Lezhin Comics como una plataforma multiplataforma de uso cotidiano para elaborar un Business Model Canvas. El modelo analiza como la plataforma ofrece, distribuye y monetiza contenido digital mediante su sitio web, aplicaciones moviles y tiendas de aplicaciones.
+> 📊 **Modelo de negocio · Los nueve bloques del Canvas**
+>
+> **[Explorar el Canvas interactivo](https://koudionicio.github.io/Practicas_INTEGRADORA_230237/practica03/)**
 
-El trabajo se realizo con apoyo de Codex: el prompt se estructuro y ajusto para solicitar a Achify un diagrama claro, verificable y adecuado para documentar el modelo de negocio.
+**En este README**
 
-## Aplicacion elegida
+🧠 [Prompt](#prompt-mejorado-para-codex-y-achify) · 📊 [Revisión del modelo](#revisión-del-modelo-obtenido) · 🖼️ [Archivos y capturas](#archivos)
 
-**Lezhin Comics** es una plataforma digital de comics y webtoons que opera mediante web apps y mobile apps. La eleccion permite analizar una experiencia disponible en mas de un canal y observar elementos de contenido premium, descubrimiento editorial, creadores, derechos y pagos por episodios o moneda virtual.
+---
 
-## Actividades realizadas
+<a name="descripción"></a>
 
-1. **Eleccion de la aplicacion multiplataforma:** se selecciono Lezhin Comics por su presencia en web, aplicaciones moviles y tiendas de aplicaciones.
+## 📘 Descripción
+
+En esta práctica se seleccionó Lezhin Comics como una plataforma multiplataforma de uso cotidiano para elaborar un Business Model Canvas. El modelo analiza cómo la plataforma ofrece, distribuye y monetiza contenido digital mediante su sitio web, aplicaciones móviles y tiendas de aplicaciones.
+
+El trabajo se realizó con apoyo de Codex: el prompt se estructuró y ajustó para solicitar a Achify un diagrama claro, verificable y adecuado para documentar el modelo de negocio.
+
+<a name="aplicación-elegida"></a>
+
+## 📚 Aplicación elegida
+
+**Lezhin Comics** es una plataforma digital de comics y webtoons que opera mediante web apps y mobile apps. La elección permite analizar una experiencia disponible en más de un canal y observar elementos de contenido premium, descubrimiento editorial, creadores, derechos y pagos por episodios o moneda virtual.
+
+---
+
+<a name="actividades-realizadas"></a>
+
+## 🧭 Actividades realizadas
+
+1. **Elección de la aplicación multiplataforma:** se seleccionó Lezhin Comics por su presencia en web, aplicaciones móviles y tiendas de aplicaciones.
 2. **Estructuracion del prompt:** se definieron el contexto de la plataforma, los nueve bloques del Business Model Canvas, la separacion entre hechos e inferencias y el formato de salida esperado para Achify.
-3. **Revision del modelo:** se comprobo que el diagrama incluyera segmentos de clientes, propuesta de valor, canales, relaciones, recursos clave, actividades clave, socios clave, fuentes de ingresos y estructura de costos.
+3. **Revisión del modelo:** se comprobó que el diagrama incluyera segmentos de clientes, propuesta de valor, canales, relaciones, recursos clave, actividades clave, socios clave, fuentes de ingresos y estructura de costos.
 4. **Mejora del prompt:** se agregaron instrucciones para evitar cifras, costos, usuarios o suscripciones inventadas y para respaldar las afirmaciones con fuentes oficiales.
-5. **Documentacion:** se conservaron el JSON de arquitectura, el HTML interactivo, el recibo de verificacion visual y las capturas en temas claro y oscuro.
+5. **Documentación:** se conservaron el JSON de arquitectura, el HTML interactivo, el recibo de verificación visual y las capturas en temas claro y oscuro.
 
-## Prompt mejorado para Codex y Achify
+<a name="prompt-mejorado-para-codex-y-achify"></a>
 
-El siguiente prompt esta pensado para mejorar el archivo existente. Su objetivo es que cada bloque del canvas tenga una descripcion detallada al seleccionarlo en el diagrama interactivo, sin saturar visualmente las tarjetas.
+## 🧠 Prompt mejorado para Codex y Achify
+
+El siguiente prompt está pensado para mejorar el archivo existente. Su objetivo es que cada bloque del canvas tenga una descripción detallada al seleccionarlo en el diagrama interactivo, sin saturar visualmente las tarjetas.
+
+<details>
+<summary>🧠 Ver el prompt completo</summary>
 
 ```text
 Actua como analista de modelos de negocio, especialista en Business Model Canvas y experto
@@ -99,41 +124,70 @@ ENTREGA
 5. Muestra un resumen de los cambios realizados en cada uno de los nueve bloques.
 ```
 
-## Revision del modelo obtenido
+</details>
+
+---
+
+<a name="revisión-del-modelo-obtenido"></a>
+
+## 🔎 Revisión del modelo obtenido
 
 El modelo generado contiene los nueve bloques requeridos y presenta una lectura coherente del negocio:
 
 - **Segmentos:** lectores y fans digitales.
-- **Propuesta de valor:** catalogo premium multiplataforma.
+- **Propuesta de valor:** catálogo premium multiplataforma.
 - **Canales:** web, aplicaciones, tiendas y redes.
 - **Relaciones:** cuenta, recomendaciones y soporte.
-- **Recursos:** plataforma, catalogo y licencias.
+- **Recursos:** plataforma, catálogo y licencias.
 - **Actividades:** software, contenido y pagos.
 - **Socios:** creadores y titulares de derechos.
 - **Ingresos:** moneda virtual y episodios de pago.
-- **Costos:** nube, licencias, personal y marketing, marcados como inferencia porque no hay cifras publicas.
+- **Costos:** nube, licencias, personal y marketing, marcados como inferencia porque no hay cifras públicas.
 
-El HTML incluye referencias oficiales para sustentar la existencia de la plataforma premium, el acceso mediante web y aplicaciones moviles, la moneda virtual, los episodios y los canales de distribucion. Esta evidencia se encuentra en la seccion de fuentes del diagrama.
+El HTML incluye referencias oficiales para sustentar la existencia de la plataforma premium, el acceso mediante web y aplicaciones móviles, la moneda virtual, los episodios y los canales de distribución. Esta evidencia se encuentra en la seccion de fuentes del diagrama.
 
-## Interaccion del modelo
+<a name="interacción-del-modelo"></a>
+
+## 🎛️ Interacción del modelo
 
 Cada bloque del diagrama puede seleccionarse para abrir su panel de detalle. En ese panel se
-presenta la explicacion ampliada del bloque, su clasificacion como informacion comprobada o
-inferencia, sus fuentes y la relacion que mantiene con los demas elementos del modelo. La
-informacion visible en las tarjetas se mantiene resumida para conservar la legibilidad del
+presenta la explicación ampliada del bloque, su clasificación como información comprobada o
+inferencia, sus fuentes y la relación que mantiene con los demás elementos del modelo. La
+información visible en las tarjetas se mantiene resumida para conservar la legibilidad del
 canvas completo.
 
-## Archivos
+---
 
-- `lezhin-business-model-canvas.architecture.json`: especificacion estructurada del Business Model Canvas.
-- `lezhin-business-model-canvas.html`: diagrama interactivo generado con Achify.
-- `lezhin-business-model-canvas.visual-check.json`: recibo de la verificacion visual.
-- `lezhin-business-model-canvas.visual-check.html`: pagina con las capturas de evidencia.
+<a name="archivos"></a>
+
+## 🖼️ Archivos
+
+<p align="center">
+  <a href="lezhin-business-model-canvas.visual-check.1440x900.light.png"><img src="lezhin-business-model-canvas.visual-check.1440x900.light.png" width="640" alt="Vista del Business Model Canvas de Lezhin Comics"></a>
+</p>
+
+*Selecciona la captura para verla a tamaño completo.*
+
+- [lezhin-business-model-canvas.architecture.json](lezhin-business-model-canvas.architecture.json). Especificación estructurada del Business Model Canvas.
+- [lezhin-business-model-canvas.html](lezhin-business-model-canvas.html). Diagrama interactivo generado con Achify.
+- [lezhin-business-model-canvas.visual-check.json](lezhin-business-model-canvas.visual-check.json). Recibo de la verificación visual.
+- [lezhin-business-model-canvas.visual-check.html](lezhin-business-model-canvas.visual-check.html). Página con las capturas de evidencia.
 - `lezhin-business-model-canvas.visual-check.*.png`: capturas en diferentes resoluciones y temas.
 
-## Conclusiones
+<a name="conclusiones"></a>
 
-Lezhin Comics es una opcion pertinente para esta practica porque permite analizar una plataforma digital con presencia web y movil, contenido propio o licenciado, descubrimiento editorial y monetizacion transaccional. El modelo es adecuado como primera aproximacion academica siempre que sus afirmaciones se mantengan diferenciadas entre evidencia comprobable e inferencia.
+## 💡 Conclusiones
+
+Lezhin Comics es una opción pertinente para esta práctica porque permite analizar una plataforma digital con presencia web y móvil, contenido propio o licenciado, descubrimiento editorial y monetización transaccional. El modelo es adecuado como primera aproximación académica siempre que sus afirmaciones se mantengan diferenciadas entre evidencia comprobable e inferencia.
 
 
-La versión publicada del diagrama se encuentra en [GitHub Pages](https://koudionicio.github.io/Practicas_INTEGRADORA_230237/).
+<a name="consulta-y-validación"></a>
+
+## ✅ Consulta y validación
+
+- [Abrir el Canvas en GitHub Pages](https://koudionicio.github.io/Practicas_INTEGRADORA_230237/practica03/).
+- Para consultarlo en local, abre `lezhin-business-model-canvas.html` en el navegador.
+- [Captura en tema claro](lezhin-business-model-canvas.visual-check.1440x900.light.png) y [captura en tema oscuro](lezhin-business-model-canvas.visual-check.1440x900.dark.png).
+- El informe de Archify registra un fallo de contención en la comprobación automatizada. La revisión visual perceptual figura como pendiente.
+
+[Volver al portal](https://koudionicio.github.io/Practicas_INTEGRADORA_230237/#practica-03) · [Índice del repositorio](../README.md)

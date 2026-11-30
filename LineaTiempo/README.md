@@ -1,19 +1,45 @@
-# Mi recorrido por NEXT 2026
+<a name="mi-recorrido-por-next-2026"></a>
+
+# 🗓️ Mi recorrido por NEXT 2026
+
+> 🗓️ **2.º Congreso NEXT · UTXJ · 23–27 de noviembre de 2026**
+>
+> **[Ver el HTML original](linea-del-tiempo-next-2026.html)** · [Abrir la Línea del Tiempo en GitHub Pages](https://koudionicio.github.io/Practicas_INTEGRADORA_230237/linea-tiempo/)
+
+**En este README**
+
+📅 [Programa](#contenido) · ✨ [Funciones](#funciones) · 💾 [Guardar cambios](#cómo-guardar-tus-cambios)
+
+---
 
 Línea del tiempo interactiva del **2º Congreso NEXT** de la UTXJ, realizado del 23 al 27 de noviembre de 2026.
 
-**Autora:** Citlalli Pérez Dionicio
-**Matrícula:** 230237
-**Carrera:** Ingeniería en Desarrollo y Gestión de Software
+| Ficha académica | Datos |
+|---|---|
+| **Autora** | Citlalli Pérez Dionicio |
+| **Matrícula** | 230237 |
+| **Carrera** | Ingeniería en Desarrollo y Gestión de Software |
 
-## Cómo abrirla
+<a name="cómo-abrirla"></a>
+
+## 🚀 Cómo abrirla
 
 1. Descarga `linea-del-tiempo-next-2026.html`.
 2. Ábrelo con Chrome, Edge, Firefox u otro navegador actualizado.
 
 No requiere instalación ni servidor. Sin internet funciona igual, pero usa las tipografías del equipo en lugar de las de Google Fonts.
 
-## Contenido
+<a name="diagrama-publicado"></a>
+
+## 🌐 Diagrama publicado
+
+[Abrir el flujo interactivo de Lezhin Comics](https://koudionicio.github.io/Practicas_INTEGRADORA_230237/)
+
+---
+
+<a name="contenido"></a>
+
+## 📅 Contenido
 
 | Día | Actividades | Con asistencia |
 |---|---:|---:|
@@ -29,7 +55,9 @@ Cada actividad muestra hora, título, ponente, lugar, tipo, estado de asistencia
 - **Lo que aprendí:** actividades con asistencia registrada.
 - **Idea clave del tema:** actividades marcadas como "Inasistencia / Retardo". Si escribes un texto propio en ellas, cambia a **Mi nota**.
 
-## Funciones
+<a name="funciones"></a>
+
+## 🎛️ Funciones
 
 | Función | Qué hace |
 |---|---|
@@ -46,7 +74,11 @@ Cada actividad muestra hora, título, ponente, lugar, tipo, estado de asistencia
 | Pausar animaciones | Detiene o activa el movimiento. |
 | Volver arriba | Botón flotante que también indica el avance en la página. |
 
-## Cómo guardar tus cambios
+---
+
+<a name="cómo-guardar-tus-cambios"></a>
+
+## 💾 Cómo guardar tus cambios
 
 Los textos y las favoritas se conservan en el navegador donde los editaste. Para llevarlos a otro equipo o entregarlos:
 
@@ -54,11 +86,15 @@ Los textos y las favoritas se conservan en el navegador donde los editaste. Para
 2. Presiona **Guardar mi versión**.
 3. Comparte el archivo descargado, `mi-recorrido-next-2026.html`.
 
-## Tecnologías
+<a name="tecnologías"></a>
+
+## 🛠️ Tecnologías
 
 HTML, CSS y JavaScript en un solo archivo, sin librerías externas. La constelación usa Canvas; las preferencias se guardan con `localStorage`.
 
-## Notas sobre los datos
+<a name="notas-sobre-los-datos"></a>
+
+## 📌 Notas sobre los datos
 
 - La información proviene del itinerario del boleto del congreso.
 - Los textos iniciales se redactaron a partir de los títulos de las actividades, no de apuntes de las sesiones. Conviene revisarlos y ajustarlos antes de entregar.

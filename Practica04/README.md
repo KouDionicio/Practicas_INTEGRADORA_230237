@@ -1,15 +1,31 @@
-# Business Model Canvas Interactivo
+<a name="práctica-04--business-model-canvas-de-órbita-kids"></a>
 
-## Proyecto Integrador
+# 🪐 Práctica 04 · Business Model Canvas de Órbita Kids
 
-**Actividad:** Business Model Canvas Interactivo del Proyecto Integrador utilizando Achify  
-**Modalidad:** En equipo  
-**Valor:** 20 firmas  
-**Fecha de entrega:** 06 de octubre de 2026  
+> 🪐 **Órbita Kids · Business Model Canvas del proyecto integrador**
+>
+> **[Abrir el Canvas interactivo](https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/ModelBusinesCanvas/)**
+
+**En este README**
+
+📊 [Nueve bloques](#business-model-canvas) · 🧠 [Uso de Achify](#uso-de-achify) · 📎 [Evidencias](#evidencias-disponibles)
 
 ---
 
-## Descripción
+<a name="proyecto-integrador"></a>
+
+## 📋 Proyecto Integrador
+
+| Ficha de la actividad | Datos |
+|---|---|
+| **Actividad** | Business Model Canvas Interactivo del Proyecto Integrador utilizando Achify |
+| **Modalidad** | En equipo |
+| **Valor** | 20 firmas |
+| **Fecha de entrega** | 06 de octubre de 2026 |
+
+<a name="descripción"></a>
+
+## 📘 Descripción
 
 En esta práctica se desarrollará un **Business Model Canvas Interactivo** correspondiente al Proyecto Integrador, utilizando **Achify** como herramienta de apoyo basada en agentes de inteligencia artificial.
 
@@ -17,9 +33,9 @@ El objetivo es analizar y representar visualmente los principales elementos que 
 
 Antes de utilizar Achify, el equipo deberá analizar y seleccionar la información que formará parte del modelo. Posteriormente, esta información será estructurada en un **prompt** que será proporcionado al agente de Achify para generar un boceto visual e interactivo del Business Model Canvas.
 
----
+<a name="objetivo"></a>
 
-## Objetivo
+## 🎯 Objetivo
 
 Crear una representación visual e interactiva del modelo de negocio del Proyecto Integrador, estableciendo una relación directa entre la propuesta de negocio y los elementos técnicos y funcionales desarrollados durante el proyecto.
 
@@ -38,7 +54,9 @@ El Business Model Canvas permitirá identificar:
 
 ---
 
-## Business Model Canvas
+<a name="business-model-canvas"></a>
+
+## 📊 Business Model Canvas
 
 El modelo estará compuesto por los siguientes nueve bloques:
 
@@ -55,39 +73,20 @@ El modelo estará compuesto por los siguientes nueve bloques:
 | **Estructura de costos** | Principales costos relacionados con el desarrollo, implementación y operación de la solución. |
 
 ---
-## 🧩 15. Business Model Canvas
-El proyecto cuenta con un **Business Model Canvas interactivo** que organiza los nueve bloques principales del modelo de negocio:
+<a name="canvas-publicado"></a>
 
-1. Segmentos de clientes.
+## 🌐 Canvas publicado
 
-2. Propuesta de valor.
+[Abrir el Business Model Canvas interactivo de Órbita Kids](https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/ModelBusinesCanvas/)
 
-3. Canales.
+> [!NOTE]
+> El Canvas relaciona los nueve bloques con Órbita Kids. La versión gratuita y las licencias escolares de pago se plantean como hipótesis. Los precios, costos, alianzas y previsiones económicas requieren validación.
 
-4. Relaciones con clientes.
+---
 
-5. Fuentes de ingresos.
+<a name="uso-de-achify"></a>
 
-6. Recursos clave.
-
-7. Actividades clave.
-
-8. Socios clave.
-
-9. Estructura de costos.
-
-Cada bloque explica su significado, su relación con los demás elementos y su aplicación al proyecto.
-
-El modelo contempla una posible estrategia de ingresos mediante una versión gratuita y licencias escolares de pago. Los precios, costos, alianzas y previsiones económicas son hipótesis que deberán validarse antes de considerarse resultados reales.
-
-[Vista previa del Business Model Canvas](https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/ModelBusinesCanvas/)
-
-[Abrir el Business Model Canvas interactivo](https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/ModelBusinesCanvas/)
-
-[Ver carpeta del Business Model Canvas](Practica04/)
-
-
-## Uso de Achify
+## 🧠 Uso de Achify
 
 Achify será utilizado como herramienta de apoyo para transformar la información previamente analizada por el equipo en una representación visual e interactiva.
 
@@ -103,9 +102,9 @@ El proceso será:
 8. Revisar que la información representada corresponda con el Proyecto Integrador.
 9. Documentar el resultado mediante evidencias.
 
----
+<a name="relación-con-el-proyecto-integrador"></a>
 
-## Relación con el Proyecto Integrador
+## 🔗 Relación con el Proyecto Integrador
 
 El Business Model Canvas deberá mantener una relación directa con los elementos desarrollados previamente en el Proyecto Integrador.
 
@@ -122,9 +121,9 @@ La información presentada deberá ser coherente con:
 
 De esta manera, el Business Model Canvas no será únicamente una representación del modelo de negocio, sino una síntesis de cómo la solución propuesta responde a una necesidad y cómo puede ser implementada y sostenida.
 
----
+<a name="requisitos-del-prompt-para-achify"></a>
 
-## Prompt utilizado en Achify
+## ✍️ Requisitos del prompt para Achify
 
 El equipo deberá elaborar un prompt estructurado que contenga la información necesaria para que Achify pueda generar el Business Model Canvas.
 
@@ -143,7 +142,12 @@ El prompt deberá considerar:
 - Estructura de costos.
 - Contexto tecnológico del proyecto.
 
-### Prompt
+---
 
-```text
-[Agregar aquí el prompt utilizado para generar el Business Model Canvas en Achify]
+<a name="evidencias-disponibles"></a>
+
+## 📎 Evidencias disponibles
+
+El entregable enlazado está alojado en el sitio de Órbita Kids. En este repositorio, la carpeta contiene la documentación de la práctica. No se adjuntaron el prompt final, un HTML local del Canvas ni capturas.
+
+[Volver al portal](https://koudionicio.github.io/Practicas_INTEGRADORA_230237/#practica-04) · [Índice del repositorio](../README.md)

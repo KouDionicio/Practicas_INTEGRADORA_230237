@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f4">
+  <meta name="description" content="Diagrama interactivo de 23 pantallas de Lezhin Comics para lectores y creadores.">
+  <link rel="icon" href="data:,">
+  <title>Lezhin Comics — Flujo de pantallas</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <nav aria-label="Portal de prácticas" style="padding-inline:1rem"><a href="./" style="display:inline-block;padding:.45rem .75rem;border:1px solid currentColor;border-radius:.4rem;color:inherit;margin-block:.35rem">← Volver al portal</a></nav>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">L</span><span>LEZHIN <small>COMICS</small></span></div>
+    <div class="heading"><p>PRÁCTICA 06 <i></i> DIAGRAMA DE EXPERIENCIA</p><h1>Lezhin Comics <span>— Flujo de pantallas</span></h1><div class="subtitle">Práctica 06 <b>·</b> 2 roles <b>·</b> 23 pantallas</div></div>
+    <button class="theme-button" id="theme-toggle" aria-label="Cambiar a modo oscuro" title="Cambiar tema">◐ <span>Modo oscuro</span></button>
+  </header>
+  <main>
+    <section class="toolbar" aria-label="Controles del diagrama">
+      <div class="filters" role="group" aria-label="Filtrar por rol"><button class="active" data-filter="all">Todos <b>23</b></button><button data-filter="shared">Compartido <b>7</b></button><button data-filter="reader">Lector <b>9</b></button><button data-filter="creator">Creador <b>7</b></button></div>
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar pantalla…" autocomplete="off"><kbd>/</kbd></label>
+      <div class="toolbar-actions"><label class="toggle"><input id="show-all" type="checkbox"><span></span> Todas las conexiones</label><button id="tour-toggle" class="tour-button">▷ <span>Recorrido</span></button><button id="zoom-out" class="icon-button" aria-label="Alejar">−</button><button id="zoom-readout" class="zoom-readout" aria-label="Ajustar a pantalla">100%</button><button id="zoom-in" class="icon-button" aria-label="Acercar">+</button><button id="fit" class="fit-button">Ajustar a pantalla</button></div>
+    </section>
+    <div class="legend"><span><i class="key shared"></i>Compartido</span><span><i class="key reader"></i>Lector</span><span><i class="key creator"></i>Creador</span><span><i class="line-key"></i>Flujo principal</span><span><i class="line-key secondary"></i>Acción secundaria</span><span><i class="line-key dotted"></i>Validación / error</span><span class="legend-note">Selecciona una pantalla para ver sus detalles</span></div>
+    <section class="map-shell" aria-label="Diagrama de secuencia interactivo">
+      <div class="map-viewport" id="map-viewport" tabindex="0" aria-label="Lienzo del diagrama. Usa la rueda para desplazarte, Ctrl o Cmd más rueda para zoom y las flechas del teclado para navegar.">
+        <div class="map-spacer" id="map-spacer"><div class="map" id="map"></div></div>
+      </div>
+      <aside class="minimap" aria-label="Minimapa"><div class="mini-map" id="mini-map"></div><span>VISTA GENERAL</span></aside>
+      <div class="gesture-hint">Rueda desplaza <span>·</span> Ctrl / ⌘ rueda zoom <span>·</span> <kbd>0</kbd> ajustar</div>
+    </section>
+    <section class="tourbar" id="tourbar" hidden><button id="tour-prev">← Anterior</button><div class="tour-progress"><div><strong id="tour-step">Paso 1 de 1</strong><span id="tour-caption">Recorrido compartido</span></div><div class="progress-track"><i id="progress-fill"></i></div></div><button id="tour-next">Siguiente →</button><button id="tour-close" aria-label="Cerrar recorrido">×</button></section>
+    <footer><span>Los trazos punteados representan respuestas o rutas de excepción.</span><span>Lezhin Comics · Experiencia móvil</span></footer>
+  </main>
+  <div class="scrim" id="scrim"></div>
+  <aside class="detail" id="detail" aria-label="Detalle de pantalla" aria-live="polite"><button class="close-detail" id="close-detail" aria-label="Cerrar detalle">×</button><div id="detail-content"></div></aside>
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+</body>
+</html>
