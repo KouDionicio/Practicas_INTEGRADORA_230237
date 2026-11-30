@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi recorrido NEXT 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* Mapa por día y hora arriba; línea del tiempo vertical abajo; modo recorrido encima. Solo oscuro: negro y azul. */
+:root{color-scheme:dark;--bg:#0b0e14;--panel:#121722;--panel2:#161e2d;--line:#252f42;--blue:#3f6cb8;--sky:#93b7ea;--ink:#dbe2ee;--muted:#929db1;--ok:#6fbea0;--bad:#d68c96;
+--display:'Sora',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body)}
+*{box-sizing:border-box}
+.wrap{max-width:900px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;transition:background .2s,border-color .2s,transform .2s}
+button:hover{border-color:var(--sky)}
+button:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+button.on,button.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+h1{font:800 clamp(2.1rem,8vw,4rem)/1.05 var(--display);margin:8px 0 12px;letter-spacing:-.03em;text-wrap:balance}
+h1 span{color:var(--sky)}
+h2{font:700 1.25rem var(--display);margin:0}
+.kicker{font:600 .75rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.who{color:var(--muted);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin:24px 0}
+.stats b{display:block;font:800 2.2rem var(--display);color:var(--sky);font-variant-numeric:tabular-nums}
+.stats small{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.map{margin:36px 0 28px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 16px 16px}
+.map p{margin:4px 0 14px;color:var(--muted);font-size:.9rem}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;height:38px}
+.row>span{font:600 .75rem var(--mono);color:var(--muted)}
+.track{position:relative;height:100%;margin:0 12px;border-bottom:1px solid var(--line)}
+.dot{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;padding:0;border-radius:50%;border:2px solid var(--muted);background:var(--bg)}
+.dot.si{background:var(--blue);border-color:var(--sky);box-shadow:none}
+.dot:hover,.dot:focus-visible{transform:scale(1.25);z-index:2}
+.dot.seen{outline:2px solid var(--ink);outline-offset:2px}
+.dot.off{opacity:.18}
+.axis .track{border:0;height:20px}
+.axis i{position:absolute;transform:translateX(-50%);font:500 .68rem var(--mono);color:var(--muted);font-style:normal}
+#readout{min-height:3.2em;margin:12px 0 0;padding-top:10px;color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:.8rem;color:var(--muted)}
+.legend em{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid var(--muted);margin-right:6px;font-style:normal}
+.legend em.si{background:var(--blue);border-color:var(--sky)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+#q{flex:1 1 220px;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 18px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.days{display:flex;gap:8px;overflow-x:auto;padding:3px}
+.days button{white-space:nowrap}
+.meter{height:3px;background:var(--line);margin-top:8px;border-radius:3px;overflow:hidden}
+.meter div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--sky));transition:width .4s}
+.sub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:16px 0;color:var(--muted);font-size:.9rem}
+#timeline{position:relative}
+#spine,#fill{position:absolute;left:9px;top:0;width:2px;background:var(--line)}
+#spine{bottom:0}
+#fill{height:0;background:linear-gradient(var(--blue),var(--sky))}
+.day{position:relative;margin:30px 0 14px;padding-left:40px;font:800 1.6rem var(--display)}
+.day small{display:block;font:500 .8rem var(--mono);color:var(--muted)}
+.item{position:relative;padding-left:40px;margin-bottom:14px;scroll-margin-top:100px}
+.node{position:absolute;left:2px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);transition:transform .3s,box-shadow .3s}
+.item.si .node{background:var(--blue);border-color:var(--sky)}
+.item.open .node{box-shadow:0 0 0 4px rgba(63,108,184,.25)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--blue)}
+.item.open .card{border-color:var(--blue);background:var(--panel2)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:16px 18px}
+.head:active{transform:none}
+.meta{font:600 .74rem var(--mono);color:var(--sky);display:flex;flex-wrap:wrap;gap:4px 14px}
+.meta .no{color:var(--muted)}
+.title{grid-column:1;font:700 1.05rem/1.35 var(--display);overflow-wrap:anywhere}
+.plus{grid-column:2;grid-row:1/span 2;align-self:center;font:500 1.5rem var(--mono);color:var(--sky);transition:transform .3s}
+.item.open .plus{transform:rotate(45deg)}
+.body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s,visibility .35s}
+.item.open .body{grid-template-rows:1fr;visibility:visible}
+.body>div{overflow:hidden;min-height:0}
+.inner{padding:0 18px 18px}
+.inner p{margin:0 0 8px;color:var(--muted);font-size:.92rem}
+.learn{margin-top:12px;padding:14px 16px;border-radius:12px;background:rgba(63,108,184,.13);border:1px solid rgba(147,183,234,.2)}
+.learn strong{display:block;font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:4px}
+.learn span{font-size:1.02rem;color:var(--ink)}
+.empty{padding:40px 0;text-align:center;color:var(--muted)}
+dialog{width:min(680px,calc(100% - 24px));max-height:90%;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--blue);border-radius:22px;padding:22px;box-shadow:none}
+dialog::backdrop{background:rgba(5,7,11,.85)}
+.tourtop{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 .85rem var(--mono);color:var(--muted)}
+#slide h3{font:800 clamp(1.3rem,4.5vw,1.9rem)/1.2 var(--display);margin:14px 0}
+#slide.go{animation:in .4s ease}
+@keyframes in{from{opacity:.4}to{opacity:1}}
+.nav{display:flex;justify-content:space-between;gap:8px;margin-top:18px}
+@media (max-width:480px){.nav button{padding:8px 12px;font-size:.9rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+/* extras */
+body{margin:0}
+[hidden]{display:none!important}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts button{font-size:.85rem;padding:6px 14px}
+.star{color:var(--sky)}
+textarea{width:100%;min-height:96px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--blue);border-radius:10px;padding:10px;resize:vertical}
+.opt{display:block;width:100%;text-align:left;border-radius:12px;margin-top:10px}
+.opt:disabled{cursor:default;opacity:.6}
+.opt.good{border-color:var(--ok);background:rgba(111,190,160,.16);opacity:1}
+.opt.bad{border-color:var(--bad);background:rgba(214,140,150,.14);opacity:1}
+#msg{color:var(--muted);font-size:.9rem;min-height:1.4em;margin:10px 0 0}
+/* animaciones */
+.sky{position:relative;margin-top:28px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden}
+.sky canvas{display:block;width:100%;height:230px;cursor:pointer;touch-action:pan-y}
+.sky p{margin:0;padding:10px 16px 14px;min-height:4.2em;font-size:.9rem;color:var(--muted)}
+.sky p b{color:var(--sky);display:block}
+h1 span{background:linear-gradient(100deg,var(--sky) 30%,#e4eeff 50%,var(--sky) 70%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-130% 0}}
+header>*{animation:rise .7s ease backwards}
+header>:nth-child(2){animation-delay:.08s}header>:nth-child(3){animation-delay:.16s}header>:nth-child(4){animation-delay:.24s}header>:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.item.reveal{animation:slide .55s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes slide{from{opacity:.15;transform:translateX(36px)}to{opacity:1;transform:none}}
+.dot{animation:pop .45s cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes pop{from{opacity:0;transform:scale(0)}}
+.item.open .node::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--sky);animation:ring 2.2s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(2.4);opacity:0}}
+.item.open .inner>*{animation:rise .45s ease backwards}
+.item.open .inner>:nth-child(2){animation-delay:.07s}.item.open .inner>:nth-child(3){animation-delay:.14s}.item.open .inner>:nth-child(4){animation-delay:.21s}
+button{position:relative;overflow:hidden}
+.dot,.head{overflow:visible}
+.dot{position:absolute}
+.ripple{position:absolute;border-radius:50%;background:rgba(180,208,255,.35);pointer-events:none;transform:scale(0);animation:rip .6s ease-out forwards}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+dialog[open]{animation:zoom .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes zoom{from{opacity:0;transform:scale(.9)}}
+#slide.go{animation:none}
+#slide.go>*{animation:slide .5s ease backwards}
+#slide.go>:nth-child(2){animation-delay:.08s}#slide.go>:nth-child(3){animation-delay:.16s}
+#timer{height:3px;margin-top:14px;background:var(--sky);transform-origin:left;transform:scaleX(0)}
+#timer.run{animation:load 9s linear forwards}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.opt{animation:slide .4s ease backwards}
+.opt:nth-of-type(2){animation-delay:.08s}.opt:nth-of-type(3){animation-delay:.16s}
+.opt.good{animation:yes .5s ease}.opt.bad{animation:shake .45s ease}
+@keyframes yes{40%{transform:scale(1.04)}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.spark{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:20}
+#up{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:52px;height:52px;padding:3px;border:0;border-radius:50%;z-index:8;background:conic-gradient(var(--sky) var(--p,0%),var(--line) 0)}
+#up span{display:grid;place-items:center;height:100%;border-radius:50%;background:var(--panel);font-size:1.2rem}
+.days button{flex:none}
+.head:focus-visible{outline-offset:-4px}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
+.calm{scroll-behavior:auto}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <div class="kicker">UTXJ · 2º Congreso NEXT · 23 al 27 de noviembre de 2026</div>
+  <h1>Mi recorrido por <span>NEXT 2026</span></h1>
+  <p class="who">Citlalli Pérez Dionicio · Matrícula 230237<br>Ingeniería en Desarrollo y Gestión de Software</p>
+  <div class="stats">
+    <div><b data-n="25">25</b><small>actividades</small></div>
+    <div><b data-n="13">13</b><small>con asistencia</small></div>
+    <div><b data-n="5">5</b><small>días de congreso</small></div>
+  </div>
+  <div class="actions">
+    <button class="main" id="start">▶ Iniciar recorrido</button>
+    <button id="random">Sorpréndeme</button>
+    <button id="game">Ponte a prueba</button>
+    <button id="save">Guardar mi versión</button>
+    <button id="motion"></button>
+  </div>
+  <p id="msg" aria-live="polite"></p>
+</header>
+
+<section class="sky">
+  <canvas id="stars" role="img" aria-label="Constelación con las 25 actividades en orden. También puedes elegirlas en el mapa de la semana."></canvas>
+  <p id="starinfo" aria-live="polite"><b>Constelación del congreso</b>Mueve el cursor sobre las estrellas y toca una para viajar a esa conferencia.</p>
+</section>
+
+<section class="map">
+  <h2>Mapa de la semana</h2>
+  <p>Cada punto es una actividad, ubicada por día y hora. Tócalo para abrirla.</p>
+  <div id="grid"></div>
+  <div id="readout" aria-live="polite">Pasa el cursor o toca un punto.</div>
+  <div class="legend"><span><em class="si"></em>Asistencia registrada</span><span><em></em>Inasistencia / retardo</span><span>Aro blanco: ya la abriste</span></div>
+</section>
+
+<div class="filters">
+  <input id="q" type="search" placeholder="Buscar tema, ponente o lugar" aria-label="Buscar">
+  <button data-s="all" class="on">Todas</button>
+  <button data-s="si">Asistí</button>
+  <button data-s="no">Inasistencia / retardo</button>
+  <button data-s="fav">★ Favoritas</button>
+</div>
+<nav class="bar" aria-label="Días">
+  <div class="days" id="days"></div>
+  <div class="meter" title="Actividades exploradas"><div id="meter"></div></div>
+</nav>
+<div class="sub"><span id="count"></span><button id="all">Abrir todas</button></div>
+<main id="timeline"><div id="spine"></div><div id="fill"></div><div id="list"></div></main>
+</div>
+
+<button id="up" aria-label="Volver arriba" hidden><span>↑</span></button>
+
+<dialog id="tour" aria-label="Recorrido">
+  <div class="tourtop"><span id="pos"></span><button id="close">Cerrar</button></div>
+  <div class="meter"><div id="tmeter"></div></div>
+  <div id="slide"></div>
+  <div id="timer"></div>
+  <div class="nav"><button id="prev">← Anterior</button><button id="play">Reproducir</button><button id="next" class="main">Siguiente →</button></div>
+</dialog>
+
+<dialog id="quiz" aria-label="Ponte a prueba">
+  <div class="tourtop"><span id="qpos"></span><button id="qclose">Cerrar</button></div>
+  <div id="qbody"></div>
+  <div class="nav"><span></span><button id="qnext" class="main">Siguiente →</button></div>
+</dialog>
+
+<script type="application/json" id="saved">{"ts":0,"notes":{},"fav":[]}</script>
+<script>
+const SOURCE='<!doctype html>\n'+document.documentElement.outerHTML;
+const DAYS=[[23,'Lun','Lunes'],[24,'Mar','Martes'],[25,'Mié','Miércoles'],[26,'Jue','Jueves'],[27,'Vie','Viernes']];
+const V='Conferencia virtual',C='Cancha techada de la UTXJ',X='Centro Cultural Xicotepec',L='Laboratorio de Cómputo 3',F='Entrada y salida registradas',A='Asistencia registrada',N='Inasistencia / Retardo';
+const E=[
+[23,'09:00','De las Palabras a la Inteligencia Artificial: PLN en Español','Dr. Victor Giovanni Morales Trujillo',V,F,'Aprendí que el procesamiento de lenguaje natural permite que las máquinas entiendan y generen texto, y que el español tiene retos propios por sus variantes y modismos.'],
+[23,'10:00','Innovación digital con Inteligencia Artificial responsable e inclusiva: sesgos algorítmicos, transparencia y representación equitativa','Dra. Yenny Villuendas-Rey',V,F,'Aprendí que una IA puede heredar sesgos de sus datos, por eso hay que revisar a quién representan y explicar cómo se toman las decisiones.'],
+[23,'11:00','No se acabó el futuro: cómo trabajar con IA, LLMs y agentes sin quedarte atrás','Mtra. Erika Vilches González',V,F,'Aprendí que la IA cambia la forma de trabajar, y que conviene usar LLMs y agentes como apoyo mientras sigo fortaleciendo mis bases y mi criterio.'],
+[23,'13:00','Hackeando Mentes: La ingeniería Social y su impacto en México','MGTI Ricardo Luis Ignacio Sánchez',V,F,'Aprendí que muchos ataques engañan a las personas antes que a los sistemas: hay que desconfiar de la urgencia y verificar antes de compartir datos.'],
+[23,'14:00','Ask Me Anything: Pregunta lo que quieras a un Ex-Googler y emprendedor en IA Responsable','Dr. Héctor Manuel Pérez Urbina',V,F,'Aprendí que preguntar a alguien con experiencia abre el panorama, y que emprender con IA exige pensar en su impacto en las personas.'],
+[23,'15:00','IA en entornos de desarrollo reales','I.S.C. Irving Jahir Ramírez Flores',V,F,'Aprendí que en proyectos reales la IA acelera el desarrollo, pero su código se debe revisar y probar antes de usarlo.'],
+[23,'16:00','Multimodal Architecture for Mobile Robot Navigation Combining Natural Language Commands and Learning from Demonstration','Mtro. Alexander Agudelo Cardenas',V,F,'Aprendí que un robot móvil puede navegar combinando instrucciones en lenguaje natural con lo que aprende al observar demostraciones.'],
+[23,'17:00','Análisis de datos para la toma de decisiones estratégicas','Dra. Lesly Katherin Herrera Riveros',V,F,'Aprendí que los datos limpios y bien interpretados ayudan a decidir con evidencia y no solo por intuición.'],
+[24,'09:30','Qué nadie robe tu sonrisa','Francisco Xavier Callejas Ramírez',C,A,'Aprendí que cuidar mi ánimo también es importante, y que puedo mantener una actitud positiva sin dejar que otros la apaguen.'],
+[24,'13:00','Error 500: tic, tac, $$','Ing. Noé Aguilar Farias',L,A,'Aprendí que cuando un servidor falla, cada minuto puede costar dinero, así que hay que saber diagnosticar y responder con orden.','Taller'],
+[25,'09:00','Análisis de la marcha humana basado en inteligencia artificial y ambientes virtuales','Dr. Juan Carlos González Islas',X,A,'Aprendí que la IA y los ambientes virtuales pueden estudiar cómo caminamos y apoyar la evaluación y la rehabilitación.'],
+[25,'09:50','Estado Actual de la Inteligencia Artificial','Dr. Felix Agustín Castro Espinoza',X,N,'El tema invita a distinguir lo que la IA ya puede hacer, sus límites y hacia dónde avanza.'],
+[25,'10:40','Conectar, proteger y evolucionar: seguridad informática en la era de la inteligencia artificial','Ing. Sergio Cruz Molina',X,N,'La IA sirve tanto para defender como para atacar, así que la seguridad debe actualizarse de forma constante.'],
+[25,'12:00','Machine Learning: aplicaciones en la salud','Dra. Abril Valeria Uriarte Arcia',X,N,'El aprendizaje automático puede hallar patrones en datos clínicos y apoyar al personal de salud.'],
+[25,'12:50','La transición hacia el diagnóstico Médico Aumentado por IA','Dr. Antonio Alarcón Paredes',X,N,'En el diagnóstico aumentado la IA complementa al médico, que conserva la decisión.'],
+[25,'13:40','Descifrando el sueño: El impacto de la Inteligencia Artificial en la Apnea Obstructiva','Dr. Elías Jesús Ventura Molina',X,N,'La IA puede analizar señales del sueño para apoyar la detección de la apnea obstructiva.'],
+[26,'11:00','De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn. I','DCC Jorge Alberto Pacheco Senard, DCC Ariadna Claudia Moreno Román, Dr. Oscar Camacho Nieto',L+' - TI',N,'Un modelo comienza por preparar los datos, separarlos en entrenamiento y prueba, y entrenar con Scikit-Learn.','Taller'],
+[26,'14:00','De los Datos a la Predicción: Construcción de Modelos de Machine Learning con Scikit-Learn. II','D.C.C. Jorge Alberto Pacheco Senard, D.C.C. Ariadna Claudia Moreno Román, Dr. Oscar Camacho Nieto (Director del Centro de Nanociencias y Micro y Nanotecnologías, CNMN IPN)',L+' - TI',N,'Un modelo se debe evaluar con métricas y ajustar para que prediga bien con datos nuevos.','Taller'],
+[27,'09:00','El frenón','Duilio Jared Carrillo González',C,A,'Aprendí que un frenón inesperado no es el final: se puede tomar aire, ajustar el rumbo y volver a avanzar con disciplina.'],
+[27,'10:30','IA, ¿tú sabes?','L.S.C.A. Raúl Eduardo Gonzalez Argote',C,N,'La pregunta invita a revisar cuánto entendemos realmente de la IA antes de confiar en ella.'],
+[27,'11:10','Copilotos en el Aula: Código, Algoritmos y el Futuro de la Educación con IA','Ing. Fernando Alberto Aguilar Cano',C,N,'Los asistentes de código pueden apoyar el estudio si no reemplazan el razonamiento propio.'],
+[27,'12:45','¿De qué escuela vienes?','I.T.I.C. Rodolfo J. Cuevas Cabrera',C,N,'El título invita a pensar que el origen escolar no define el alcance profesional de una persona.'],
+[27,'13:30','Del Código al Dato: Construyendo la Tecnología del Futuro','Ing. Uriel Arturo Leal Romero',C,N,'Programar y aprovechar los datos son habilidades que se complementan para crear tecnología.'],
+[27,'14:15','Más Allá del Producto: Personas, Procesos e Innovación','I.T.I.C. Edith Calva Pacheco',C,N,'Innovar depende de las personas y de buenos procesos, además del producto final.'],
+[27,'15:00','Ecosistemas Digitales','M.B.A. Perla Salcedo Sánchez',C,A,'Aprendí que un ecosistema digital conecta personas, plataformas y servicios que generan valor al colaborar.']
+].map((a,i)=>({id:i,d:a[0],h:a[1],t:a[2],p:a[3],l:a[4],s:a[5],a:a[6],k:a[7]||'Conferencia magistral',ok:a[5]!==N}));
+
+const $=s=>document.querySelector(s), el=(tag,cls,html)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e};
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const pos=h=>{const[a,b]=h.split(':').map(Number);return (a+b/60-9)/8*100};
+const dayName=d=>DAYS.find(x=>x[0]===d)[2];
+const label=e=>e.ok?'Lo que aprendí':my.notes[e.id]?'Mi nota':'Idea clave del tema';
+let day=0,status='all',query='',seen=new Set();
+let my=JSON.parse($('#saved').textContent);
+try{const l=JSON.parse(localStorage.getItem('next26'));if(l&&l.ts>my.ts)my=l}catch(_){}
+const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const text=e=>my.notes[e.id]||e.a, isFav=e=>my.fav.includes(e.id);
+const say=t=>$('#msg').textContent=t;
+function keep(){my.ts=Date.now();try{localStorage.setItem('next26',JSON.stringify(my))}catch(_){}}
+try{seen=new Set(JSON.parse(localStorage.getItem('seen')||'[]'))}catch(_){}
+const matches=e=>(!day||e.d===day)&&(status==='all'||(status==='fav'?isFav(e):e.ok===(status==='si')))&&norm([e.t,e.p,e.l,e.k,text(e)].join(' ')).includes(norm(query.trim()));
+const detail=e=>`<p>${e.p}</p><p>${e.l} · ${e.k}</p><div class="learn"><strong>${label(e)}</strong><span>${esc(text(e))}</span></div>`;
+
+const items=[],dots=[],heads={};
+function fillCard(it,e){
+  const box=it.querySelector('.inner');
+  box.innerHTML=detail(e)+`<div class="acts"><button class="star" aria-pressed="${isFav(e)}">${isFav(e)?'★ Favorita':'☆ Marcar favorita'}</button><button class="edit">Escribir con mis palabras</button></div>`;
+  box.querySelector('.star').onclick=ev=>{if(!isFav(e))burst(ev.currentTarget,14);my.fav=isFav(e)?my.fav.filter(x=>x!==e.id):[...my.fav,e.id];keep();fillCard(it,e);if(status==='fav')apply();else it.querySelector('.star').focus()};
+  box.querySelector('.edit').onclick=()=>{
+    box.querySelector('.learn span').innerHTML=`<textarea maxlength="600" aria-label="Mi texto">${esc(text(e))}</textarea>`;
+    box.querySelector('.acts').innerHTML='<button class="main ok">Guardar texto</button><button class="undo">Volver al original</button><button class="cancel">Cancelar</button>';
+    const area=box.querySelector('textarea');area.focus();
+    const done=()=>{fillCard(it,e);spine()};
+    box.querySelector('.ok').onclick=()=>{const v=area.value.trim();if(v&&v!==e.a)my.notes[e.id]=v;else delete my.notes[e.id];keep();done();say('Texto guardado. Usa "Guardar mi versión" para descargarlo con tus cambios.')};
+    box.querySelector('.undo').onclick=()=>{delete my.notes[e.id];keep();done()};
+    box.querySelector('.cancel').onclick=done;
+  };
+}
+DAYS.forEach(([n,short,full])=>{
+  const row=el('div','row',`<span>${short} ${n}</span>`),tr=el('div','track');row.append(tr);$('#grid').append(row);
+  const h=el('div','day',`${full} ${n}<small></small>`);heads[n]=h;$('#list').append(h);
+  E.filter(e=>e.d===n).forEach(e=>{
+    const dot=el('button','dot'+(e.ok?' si':''));dot.style.left=pos(e.h)+'%';
+    dot.setAttribute('aria-label',`${full} ${e.h}, ${e.t}`);
+    const show=()=>$('#readout').innerHTML=`<b style="color:var(--sky)">${short} ${n} · ${e.h}</b><br>${e.t}`;
+    dot.onmouseenter=dot.onfocus=show;dot.onclick=()=>{show();jump(e.id)};tr.append(dot);dots[e.id]=dot;
+    const it=el('article','item'+(e.ok?' si':''),`<span class="node"></span><div class="card"><button class="head" aria-expanded="false"><span class="meta"><span>${e.h} h</span><span class="${e.ok?'':'no'}">${e.ok?'✓':'✕'} ${e.s}</span></span><span class="title">${e.t}</span><span class="plus" aria-hidden="true">+</span></button><div class="body"><div><div class="inner"></div></div></div></div>`);
+    fillCard(it,e);
+    it.querySelector('.head').onclick=()=>open(e.id,!it.classList.contains('open'));
+    $('#list').append(it);items[e.id]=it;
+  });
+});
+const ax=el('div','row axis','<span></span>'),at=el('div','track');
+[9,11,13,15,17].forEach(h=>{const i=el('i','',h+':00');i.style.left=(h-9)/8*100+'%';at.append(i)});ax.append(at);$('#grid').append(ax);
+const none=el('div','empty','No hay actividades con esos filtros.<br><br>');const reset=el('button','','Quitar filtros');none.append(reset);$('#list').append(none);
+
+function mark(id){const was=seen.size;seen.add(id);if(was<E.length&&seen.size===E.length){say('¡Exploraste las 25 actividades!');burst($('#meter').parentNode,60)}try{localStorage.setItem('seen',JSON.stringify([...seen]))}catch(_){}paintSeen()}
+function paintSeen(){dots.forEach((d,i)=>d.classList.toggle('seen',seen.has(i)));$('#meter').style.width=seen.size/E.length*100+'%';count()}
+function count(){const v=E.filter(matches).length;$('#count').textContent=`${v} de ${E.length} actividades · ${seen.size} exploradas`}
+function open(id,state){const it=items[id];it.classList.toggle('open',state);it.querySelector('.head').setAttribute('aria-expanded',state);if(state)mark(id);syncAll();setTimeout(spine,380)}
+function syncAll(){const v=E.filter(matches);$('#all').textContent=v.length&&v.every(e=>items[e.id].classList.contains('open'))?'Cerrar todas':'Abrir todas'}
+function apply(){
+  E.forEach(e=>{const m=matches(e);items[e.id].hidden=!m;dots[e.id].classList.toggle('off',!m)});
+  DAYS.forEach(([n])=>{const v=E.filter(e=>e.d===n&&matches(e));heads[n].hidden=!v.length;heads[n].querySelector('small').textContent=`${v.length} ${v.length===1?'actividad':'actividades'} · ${v.filter(e=>e.ok).length} con asistencia`});
+  const any=E.some(matches);none.hidden=any;$('#all').hidden=!any;
+  document.querySelectorAll('[data-d]').forEach(b=>{const on=+b.dataset.d===day;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  document.querySelectorAll('[data-s]').forEach(b=>{const on=b.dataset.s===status;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  count();syncAll();spine();
+}
+function clearAll(){day=0;status='all';query='';$('#q').value='';apply()}
+function jump(id){if(!matches(E[id]))clearAll();open(id,true);items[id].scrollIntoView({block:'start'});items[id].querySelector('.head').focus({preventScroll:true})}
+function spine(){const r=$('#timeline').getBoundingClientRect();$('#fill').style.height=Math.max(0,Math.min(r.height,innerHeight*.6-r.top))+'px'}
+
+[[0,'Toda la semana'],...DAYS.map(d=>[d[0],d[2]+' '+d[0]])].forEach(([n,t])=>{const b=el('button','',t);b.dataset.d=n;b.onclick=()=>{day=n;apply();if($('#timeline').getBoundingClientRect().top<0)$('.sub').scrollIntoView()};$('#days').append(b)});
+$('.sub').style.scrollMarginTop='80px';
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{status=b.dataset.s;apply()});
+$('#q').oninput=e=>{query=e.target.value;apply()};
+reset.onclick=clearAll;
+$('#all').onclick=()=>{const state=$('#all').textContent==='Abrir todas';E.filter(matches).forEach(e=>open(e.id,state))};
+$('#random').onclick=()=>{const left=E.filter(e=>!seen.has(e.id)),pool=left.length?left:E;jump(pool[Math.random()*pool.length|0].id)};
+addEventListener('scroll',spine,{passive:true});addEventListener('resize',spine);
+
+// Modo recorrido
+const dlg=$('#tour');let queue=[],i=0,timer=null;
+function render(){const e=queue[i],s=$('#slide');s.innerHTML=`<div class="kicker">${dayName(e.d)} ${e.d} · ${e.h} h · ${e.s}</div><h3>${e.t}</h3><div class="inner" style="padding:0">${detail(e)}</div>`;
+  s.classList.remove('go');void s.offsetWidth;s.classList.add('go');$('#pos').textContent=`${i+1} / ${queue.length}`;$('#tmeter').style.width=(i+1)/queue.length*100+'%';$('#prev').disabled=!i;$('#next').disabled=i===queue.length-1;mark(e.id)}
+function tick(){const t=$('#timer');t.classList.remove('run');void t.offsetWidth;if(timer)t.classList.add('run')}
+function stop(){clearInterval(timer);timer=null;$('#timer').classList.remove('run');$('#play').textContent='Reproducir'}
+function step(n){const j=i+n;if(j>=0&&j<queue.length){i=j;render();tick()}else stop()}
+$('#start').onclick=()=>{queue=E.filter(matches);if(!queue.length){clearAll();queue=E}i=0;render();dlg.showModal()};
+$('#prev').onclick=()=>{stop();step(-1)};$('#next').onclick=()=>{stop();step(1)};
+$('#play').onclick=()=>{if(timer)return stop();if(i===queue.length-1){i=0;render()}$('#play').textContent='Pausar';timer=setInterval(()=>step(1),9000);tick()};
+$('#close').onclick=()=>dlg.close();dlg.onclose=stop;
+dlg.onkeydown=e=>{if(e.key==='ArrowRight'){stop();step(1)}if(e.key==='ArrowLeft'){stop();step(-1)}};
+let sx=null;dlg.ontouchstart=e=>sx=e.touches[0].clientX;dlg.ontouchend=e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>60){stop();step(d<0?1:-1)}};
+
+// Guardar una copia con textos y favoritas
+$('#save').onclick=()=>{
+  const data=JSON.stringify(my).replace(/</g,'\\u003c');
+  const html=SOURCE.replace(/(<script type="application\/json" id="saved">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+data+b);
+  const a=el('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='mi-recorrido-next-2026.html';document.body.append(a);a.click();a.remove();
+  say('Se pidió la descarga de mi-recorrido-next-2026.html con tus cambios.');
+};
+// Mini juego
+const quiz=$('#quiz'),mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let round=[],qi=0,score=0;
+function ask(){
+  const body=$('#qbody'),nx=$('#qnext');
+  if(qi===round.length){$('#qpos').textContent='Resultado';body.innerHTML=`<div id="slide"><h3>${score} de ${round.length} aciertos</h3></div>`;nx.textContent='Jugar otra vez';nx.hidden=false;if(score>=3)burst(body.querySelector('h3'),60);return}
+  const e=round[qi];$('#qpos').textContent=`Pregunta ${qi+1} de ${round.length}`;nx.hidden=true;nx.textContent='Siguiente →';
+  body.innerHTML=`<p class="kicker">¿De qué actividad es esta idea?</p><div class="learn"><span>${esc(text(e))}</span></div>`;
+  mix([e,...mix(E.filter(x=>x!==e)).slice(0,2)]).forEach(o=>{const b=el('button','opt');b.textContent=o.t;b.dataset.id=o.id;b.onclick=()=>{
+    if(o===e){score++;burst(b,18)}
+    body.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.id===e.id){x.classList.add('good');x.textContent='✓ '+x.textContent}});
+    if(o!==e){b.classList.add('bad');b.textContent='✕ '+b.textContent}
+    qi++;nx.hidden=false;nx.focus()};body.append(b)});
+}
+function play(){const pool=E.filter(e=>e.ok);round=mix(pool).slice(0,5);qi=0;score=0;ask()}
+$('#game').onclick=()=>{play();quiz.showModal()};
+$('#qnext').onclick=()=>$('#qnext').textContent==='Jugar otra vez'?play():ask();
+$('#qclose').onclick=()=>quiz.close();
+
+// Movimiento
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let motion=!reduced;
+try{const m=localStorage.getItem('motion');if(m)motion=m==='1'}catch(_){}
+function paintMotion(){document.documentElement.classList.toggle('calm',!motion);$('#motion').textContent=motion?'Pausar animaciones':'Activar animaciones'}
+$('#motion').onclick=()=>{motion=!motion;try{localStorage.setItem('motion',motion?'1':'0')}catch(_){}paintMotion()};
+function burst(from,n){
+  if(!motion||!from)return;
+  const r=from.getBoundingClientRect(),host=from.closest('dialog')||document.body;
+  for(let k=0;k<n;k++){
+    const d=el('i','spark');d.style.left=r.left+r.width/2+'px';d.style.top=r.top+r.height/2+'px';d.style.background=['#93b7ea','#3f6cb8','#e4eeff'][k%3];host.append(d);
+    const a=Math.random()*Math.PI*2,v=40+Math.random()*110;
+    d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+60}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:700+Math.random()*500,easing:'cubic-bezier(.15,.7,.4,1)'}).onfinish=()=>d.remove();
+  }
+}
+document.addEventListener('pointerdown',ev=>{
+  const b=ev.target.closest('button');if(!motion||!b||b.matches('.dot,#up'))return;
+  const r=b.getBoundingClientRect(),z=Math.max(r.width,r.height)*2,w=el('i','ripple');
+  w.style.cssText=`width:${z}px;height:${z}px;left:${ev.clientX-r.left-z/2}px;top:${ev.clientY-r.top-z/2}px`;b.append(w);setTimeout(()=>w.remove(),650);
+});
+const io=new IntersectionObserver(list=>list.forEach(x=>{if(x.isIntersecting){x.target.classList.add('reveal');io.unobserve(x.target)}}),{threshold:.15});
+items.forEach(it=>io.observe(it));
+dots.forEach((d,k)=>d.style.animationDelay=.3+k*.04+'s');
+
+// Constelación
+const cv=$('#stars'),cx=cv.getContext('2d');
+let W=0,H=230,pts=[],mouse=null,hot=-1,born=performance.now(),visible=true;
+const dust=Array.from({length:60},()=>[Math.random(),Math.random(),Math.random()*1.3+.3,Math.random()*6]);
+function size(){const k=devicePixelRatio||1;W=cv.clientWidth;cv.width=W*k;cv.height=H*k;cx.setTransform(k,0,0,k,0,0)}
+function draw(now){
+  const t=motion?now/1000:0,grow=motion?Math.min(E.length,(now-born)/110):E.length;
+  cx.clearRect(0,0,W,H);
+  dust.forEach(d=>{cx.globalAlpha=.2+.18*Math.sin(t+d[3]);cx.fillStyle='#93b7ea';cx.beginPath();cx.arc((d[0]*W+t*d[2]*4)%W,d[1]*H,d[2],0,7);cx.fill()});
+  pts=E.map((e,k)=>[22+k/(E.length-1)*(W-44),H*.46+Math.sin(k*.85)*H*.26+Math.sin(t*.8+k)*5]);
+  cx.globalAlpha=1;cx.lineWidth=1.2;
+  for(let k=1;k<grow;k++){cx.strokeStyle=E[k].d===E[k-1].d?'rgba(147,183,234,.45)':'rgba(147,183,234,.15)';cx.beginPath();cx.moveTo(...pts[k-1]);cx.lineTo(...pts[k]);cx.stroke()}
+  if(motion&&grow>=E.length){const q=(t*2.2)%(E.length-1),k=q|0,f=q-k,[a,b]=[pts[k],pts[k+1]];cx.fillStyle='#e4eeff';cx.beginPath();cx.arc(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,2.5,0,7);cx.fill()}
+  pts.forEach(([x,y],k)=>{
+    if(k>grow)return;
+    const e=E[k],near=mouse?Math.max(0,1-Math.hypot(x-mouse[0],y-mouse[1])/70):0,r=(e.ok?5:4)+near*4+(k===hot?2:0);
+    cx.globalAlpha=matches(e)?1:.2;
+    if(e.ok){cx.fillStyle='rgba(63,108,184,.28)';cx.beginPath();cx.arc(x,y,r+5,0,7);cx.fill()}
+    cx.beginPath();cx.arc(x,y,r,0,7);cx.fillStyle=e.ok?'#93b7ea':'#121722';cx.fill();cx.strokeStyle=e.ok?'#e4eeff':'#929db1';cx.stroke();
+    if(seen.has(k)){cx.beginPath();cx.arc(x,y,r+4,0,7);cx.strokeStyle='#e4eeff';cx.stroke()}
+    if(!k||E[k-1].d!==e.d){cx.fillStyle='#929db1';cx.font='11px monospace';cx.textAlign='left';cx.fillText(DAYS.find(d=>d[0]===e.d)[1],x-8,H-10)}
+  });
+  cx.globalAlpha=1;
+}
+function frame(now){if(visible&&!document.hidden)draw(now);requestAnimationFrame(frame)}
+function nearest(ev){const r=cv.getBoundingClientRect();mouse=[ev.clientX-r.left,ev.clientY-r.top];let best=-1,m=30;pts.forEach(([x,y],k)=>{const d=Math.hypot(x-mouse[0],y-mouse[1]);if(d<m){m=d;best=k}});return best}
+cv.onpointermove=ev=>{hot=nearest(ev);if(hot>=0){const e=E[hot];$('#starinfo').innerHTML=`<b>${dayName(e.d)} ${e.d} · ${e.h} h</b>${e.t}`}};
+cv.onpointerleave=()=>{mouse=null;hot=-1};
+cv.onclick=ev=>{const k=nearest(ev);if(k>=0){burst(cv.parentNode.querySelector('p b'),12);jump(k)}mouse=null};
+new IntersectionObserver(l=>visible=l[0].isIntersecting).observe(cv);
+addEventListener('resize',size);
+
+// Volver arriba con avance de lectura
+const up=$('#up');
+addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;up.hidden=scrollY<500;up.style.setProperty('--p',scrollY/max*100+'%')},{passive:true});
+up.onclick=()=>scrollTo({top:0,behavior:motion?'smooth':'auto'});
+
+function countUp(){document.querySelectorAll('.stats b').forEach(b=>{const n=+b.dataset.n,t0=performance.now();const f=t=>{const k=Math.max(0,Math.min(1,(t-t0)/1200));b.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+
+paintMotion();size();requestAnimationFrame(frame);if(motion)countUp();
+apply();paintSeen();open(0,true);seen.delete(0);paintSeen();
+</script>
+</body>
+</html>
