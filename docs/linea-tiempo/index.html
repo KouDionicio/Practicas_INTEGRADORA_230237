@@ -146,16 +146,56 @@ dialog[open]{animation:zoom .35s cubic-bezier(.2,.9,.3,1.2)}
 .head:focus-visible{outline-offset:-4px}
 .calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}
 .calm{scroll-behavior:auto}
+
+:root{--bg:#091526;--panel:#11223a;--panel2:#142944;--line:#2b4261;--sky:#a5cbff;--muted:#a8b9cf;--ok:#91ddc6}
+header#inicio{border:1px solid var(--line);border-radius:22px;padding:clamp(16px,4vw,36px);background:radial-gradient(ellipse at 100% 0,#234e82,transparent 72%),var(--panel);box-shadow:0 20px 60px #050d1c60}
+.event-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:22px}
+.event-nav a,.event-footer a{color:#bceee4;text-underline-offset:.22em}
+.event-nav .portal-back{border:1px solid #75a7ba;padding:.35rem .65rem;border-radius:8px;text-decoration:none}
+.event-nav a:focus-visible,.event-footer a:focus-visible,summary:focus-visible{outline:2px solid #a5cbff;outline-offset:4px}
+.event-intro{color:var(--ink);max-width:61ch;margin:12px 0 0}
+.programme-title{margin:28px 0 10px}
+.head .event-speaker{grid-column:1;display:block;color:var(--sky);font-size:.88rem;font-weight:650;line-height:1.45}
+.head .portrait{grid-column:2;grid-row:1 / span 3;align-self:center}
+.portrait{display:block;width:68px;height:76px;border-radius:10px;object-fit:cover;object-position:center 25%;border:1px solid #5d7695;background:#23374f}
+.head:has(.portrait){grid-template-columns:minmax(0,1fr) auto auto}
+.head .portrait ~ .plus{grid-column:3;grid-row:1 / span 3}
+.item .card{box-shadow:0 5px 15px #040b162e}
+.item .meta{row-gap:4px}
+#slide .speaker-detail{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+#slide .speaker-detail p{margin:0}
+.reflections{display:grid;gap:14px;margin:32px 0 20px;scroll-margin-top:75px;text-align:left}
+.reflection,.photo-pending{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:clamp(14px,3vw,25px)}
+.photo-pending{margin-top:20px}
+.photo-pending img{display:block;width:min(180px,100%);height:auto;border-radius:8px;margin-top:12px}
+.reflection h2,.reflection h3{margin:0 0 8px}
+.reflection p,.photo-pending p{margin:0 0 12px;color:var(--ink)}
+.reflection p:last-child{margin-bottom:0}
+.reflection summary,.photo-pending summary{cursor:pointer;color:var(--sky);font-weight:650}
+.reflection ol{padding-left:1.4rem}
+.reflection li+li{margin-top:.7rem}
+.reflection li span{display:block;color:var(--muted)}
+.interest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.interest-grid article{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.interest-grid h3{font-size:1rem;color:var(--sky)}
+.event-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px 14px;padding:14px 0;color:var(--muted);border-top:1px solid var(--line)}
+@media(max-width:520px){.interest-grid{grid-template-columns:1fr}.portrait{width:49px;height:58px}.head{padding:12px;column-gap:7px}}
+
 </style>
 </head>
 <body>
 
 <div class="wrap">
-<header>
-  <a href="../" style="display:inline-block;padding:.45rem .75rem;border:1px solid currentColor;border-radius:.4rem;color:#a5e8ff;margin-block:.35rem">← Volver al portal</a>
+<header id="inicio">
+  <nav class="event-nav" aria-label="Contenido del Congreso NEXT">
+    <a class="portal-back" href="../">← Volver al portal</a>
+    <a href="#programa">Programa</a>
+    <a href="#reflexiones">Reflexiones</a>
+  </nav>
   <div class="kicker">UTXJ · 2º Congreso NEXT · 23 al 27 de noviembre de 2026</div>
   <h1>Mi recorrido por <span>NEXT 2026</span></h1>
   <p class="who">Citlalli Pérez Dionicio · Matrícula 230237<br>Ingeniería en Desarrollo y Gestión de Software</p>
+  <p class="event-intro">Explora el programa por día, consulta las participaciones y recorre los aprendizajes registrados durante el congreso.</p>
   <div class="stats">
     <div><b data-n="25">25</b><small>actividades</small></div>
     <div><b data-n="13">13</b><small>con asistencia</small></div>
@@ -184,6 +224,7 @@ dialog[open]{animation:zoom .35s cubic-bezier(.2,.9,.3,1.2)}
   <div class="legend"><span><em class="si"></em>Asistencia registrada</span><span><em></em>Inasistencia / retardo</span><span>Aro blanco: ya la abriste</span></div>
 </section>
 
+<h2 class="programme-title" id="programa">Programa del congreso</h2>
 <div class="filters">
   <input id="q" type="search" placeholder="Buscar tema, ponente o lugar" aria-label="Buscar">
   <button data-s="all" class="on">Todas</button>
@@ -197,6 +238,39 @@ dialog[open]{animation:zoom .35s cubic-bezier(.2,.9,.3,1.2)}
 </nav>
 <div class="sub"><span id="count"></span><button id="all">Abrir todas</button></div>
 <main id="timeline"><div id="spine"></div><div id="fill"></div><div id="list"></div></main>
+
+<aside class="photo-pending">
+  <details>
+    <summary>Fotografía pendiente de identificación</summary>
+    <p>El archivo <code>p52_aflwzl.jpg</code> no identifica a la persona retratada. Se conserva sin vincularlo a una participación.</p>
+    <img id="pending-photo" width="360" height="430" loading="lazy" alt="Fotografía del archivo p52_aflwzl.jpg, persona pendiente de identificación">
+  </details>
+</aside>
+<div class="reflections" id="reflexiones">
+  <section class="reflection" aria-labelledby="aprendizajes">
+    <h2 id="aprendizajes">Lo que aprendí</h2>
+    <p>Aprendizajes originales de las actividades con asistencia registrada. Las notas personales se siguen editando en la ficha de cada actividad.</p>
+    <details>
+      <summary>Consultar los 13 aprendizajes registrados</summary>
+      <ol id="learning-list"></ol>
+    </details>
+  </section>
+  <section class="reflection" aria-labelledby="intereses">
+    <h2 id="intereses">Intereses</h2>
+    <div class="interest-grid">
+      <article><h3>IA en el desarrollo de software</h3><p>Me interesa explorar el procesamiento del español, los asistentes de código y los agentes, con especial atención a la revisión de sus resultados.</p></article>
+      <article><h3>Datos y decisiones</h3><p>El análisis de datos y los talleres de Scikit-Learn plantean preguntas sobre cómo preparar datos y evaluar si un modelo funciona con ejemplos nuevos.</p></article>
+      <article><h3>Responsabilidad y seguridad</h3><p>Las participaciones sobre sesgos, transparencia e ingeniería social invitan a considerar a quién afectan los sistemas y cómo proteger la información.</p></article>
+      <article><h3>IA aplicada a la salud</h3><p>El programa propone casos sobre análisis de la marcha, diagnóstico asistido y apnea del sueño que vale la pena seguir explorando.</p></article>
+    </div>
+  </section>
+  <section class="reflection" aria-labelledby="conclusiones">
+    <h2 id="conclusiones">Conclusiones</h2>
+    <p>Las actividades con asistencia registrada me permitieron relacionar temas de mi formación en Desarrollo y Gestión de Software con problemas concretos: interpretar datos para decidir, revisar el código generado con IA y reconocer sesgos en los sistemas que usamos.</p>
+    <p>Conocer distintas perspectivas profesionales amplió las preguntas que me hago al diseñar software: qué evidencia respalda una decisión, a quién puede afectar y cómo comprobar que el resultado es adecuado. El recorrido refuerza la importancia de seguir aprendiendo y actualizar mis herramientas sin perder el criterio para evaluarlas.</p>
+  </section>
+</div>
+<footer class="event-footer"><strong>2.º Congreso NEXT · UTXJ</strong><span>23–27 de noviembre de 2026</span><a href="#inicio">Volver al inicio ↑</a></footer>
 </div>
 
 <button id="up" aria-label="Volver arriba" hidden><span>↑</span></button>
@@ -215,6 +289,7 @@ dialog[open]{animation:zoom .35s cubic-bezier(.2,.9,.3,1.2)}
   <div class="nav"><span></span><button id="qnext" class="main">Siguiente →</button></div>
 </dialog>
 
+<script type="application/json" id="photos" data-base="image/">{"0":"victor-morales.jpg","1":"yenny-villuendas.jpg","2":"erika-vilches.jpg","3":"ricardo-ignacio.jpg","4":"hector-perez.jpg","5":"irving-ramirez.jpg","6":"alexander-agudelo.jpg","7":"lesly-herrera.jpg","9":"noe-aguilar.jpg","10":"juan-gonzalez.jpg","11":"felix-castro.jpg","12":"sergio-cruz.jpg","13":"abril-uriarte.jpg","14":"antonio-alarcon.jpg","15":"elias-ventura.jpg","18":"duilio-carrillo.jpg","19":"raul-gonzalez.jpg","20":"fernando-aguilar.jpg","21":"rodolfo-cuevas.jpg","22":"uriel-leal.jpg","23":"edith-calva.jpg","24":"perla-salcedo.jpg","pending":"p52-aflwzl.jpg"}</script>
 <script type="application/json" id="saved">{"ts":0,"notes":{},"fav":[]}</script>
 <script>
 const SOURCE='<!doctype html>\n'+document.documentElement.outerHTML;
@@ -262,7 +337,22 @@ const say=t=>$('#msg').textContent=t;
 function keep(){my.ts=Date.now();try{localStorage.setItem('next26',JSON.stringify(my))}catch(_){}}
 try{seen=new Set(JSON.parse(localStorage.getItem('seen')||'[]'))}catch(_){}
 const matches=e=>(!day||e.d===day)&&(status==='all'||(status==='fav'?isFav(e):e.ok===(status==='si')))&&norm([e.t,e.p,e.l,e.k,text(e)].join(' ')).includes(norm(query.trim()));
-const detail=e=>`<p>${e.p}</p><p>${e.l} · ${e.k}</p><div class="learn"><strong>${label(e)}</strong><span>${esc(text(e))}</span></div>`;
+const photoData=$('#photos');
+const photoBase=new URL(photoData.dataset.base,document.baseURI);
+const photos=JSON.parse(photoData.textContent);
+const photoUrl=id=>new URL(encodeURIComponent(photos[id]),photoBase).href;
+const portrait=e=>photos[e.id]?'<img class="portrait" src="'+esc(photoUrl(e.id))+'" width="68" height="76" loading="lazy" alt="Retrato de '+esc(e.p)+'">':'';
+$('#pending-photo').src=photoUrl('pending');
+for(const event of E.filter(event=>event.ok)){
+  const item=el('li');
+  const title=el('strong');
+  title.textContent=event.t;
+  const learning=el('span');
+  learning.textContent=event.a;
+  item.append(title,learning);
+  $('#learning-list').append(item);
+}
+const detail=(e,showSpeaker=true)=>`${showSpeaker?'<p>'+esc(e.p)+'</p>':''}<p>${e.l} · ${e.k}</p><div class="learn"><strong>${label(e)}</strong><span>${esc(text(e))}</span></div>`;
 
 const items=[],dots=[],heads={};
 function fillCard(it,e){
@@ -287,7 +377,7 @@ DAYS.forEach(([n,short,full])=>{
     dot.setAttribute('aria-label',`${full} ${e.h}, ${e.t}`);
     const show=()=>$('#readout').innerHTML=`<b style="color:var(--sky)">${short} ${n} · ${e.h}</b><br>${e.t}`;
     dot.onmouseenter=dot.onfocus=show;dot.onclick=()=>{show();jump(e.id)};tr.append(dot);dots[e.id]=dot;
-    const it=el('article','item'+(e.ok?' si':''),`<span class="node"></span><div class="card"><button class="head" aria-expanded="false"><span class="meta"><span>${e.h} h</span><span class="${e.ok?'':'no'}">${e.ok?'✓':'✕'} ${e.s}</span></span><span class="title">${e.t}</span><span class="plus" aria-hidden="true">+</span></button><div class="body"><div><div class="inner"></div></div></div></div>`);
+    const it=el('article','item'+(e.ok?' si':''),`<span class="node"></span><div class="card"><button class="head" aria-expanded="false"><span class="meta"><span>${e.h} h</span><span class="${e.ok?'':'no'}">${e.ok?'✓':'✕'} ${e.s}</span></span><span class="title">${e.t}</span><span class="event-speaker">${esc(e.p)}</span>${portrait(e)}<span class="plus" aria-hidden="true">+</span></button><div class="body"><div><div class="inner"></div></div></div></div>`);
     fillCard(it,e);
     it.querySelector('.head').onclick=()=>open(e.id,!it.classList.contains('open'));
     $('#list').append(it);items[e.id]=it;
@@ -325,7 +415,7 @@ addEventListener('scroll',spine,{passive:true});addEventListener('resize',spine)
 
 // Modo recorrido
 const dlg=$('#tour');let queue=[],i=0,timer=null;
-function render(){const e=queue[i],s=$('#slide');s.innerHTML=`<div class="kicker">${dayName(e.d)} ${e.d} · ${e.h} h · ${e.s}</div><h3>${e.t}</h3><div class="inner" style="padding:0">${detail(e)}</div>`;
+function render(){const e=queue[i],s=$('#slide');s.innerHTML=`<div class="kicker">${dayName(e.d)} ${e.d} · ${e.h} h · ${e.s}</div><h3>${e.t}</h3><div class="inner" style="padding:0"><div class="speaker-detail">${portrait(e)}<p>${esc(e.p)}</p></div>${detail(e,false)}</div>`;
   s.classList.remove('go');void s.offsetWidth;s.classList.add('go');$('#pos').textContent=`${i+1} / ${queue.length}`;$('#tmeter').style.width=(i+1)/queue.length*100+'%';$('#prev').disabled=!i;$('#next').disabled=i===queue.length-1;mark(e.id)}
 function tick(){const t=$('#timer');t.classList.remove('run');void t.offsetWidth;if(timer)t.classList.add('run')}
 function stop(){clearInterval(timer);timer=null;$('#timer').classList.remove('run');$('#play').textContent='Reproducir'}
@@ -340,7 +430,9 @@ let sx=null;dlg.ontouchstart=e=>sx=e.touches[0].clientX;dlg.ontouchend=e=>{const
 // Guardar una copia con textos y favoritas
 $('#save').onclick=()=>{
   const data=JSON.stringify(my).replace(/</g,'\\u003c');
-  const html=SOURCE.replace(/(<script type="application\/json" id="saved">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+data+b);
+  const html=SOURCE.replace(/(<script type="application\/json" id="saved">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+data+b)
+    .replace('data-base="image/"','data-base="'+esc(photoBase.href)+'"')
+    .replace('class="portal-back" href="../"','class="portal-back" href="https://koudionicio.github.io/Practicas_INTEGRADORA_230237/"');
   const a=el('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='mi-recorrido-next-2026.html';document.body.append(a);a.click();a.remove();
   say('Se pidió la descarga de mi-recorrido-next-2026.html con tus cambios.');
 };

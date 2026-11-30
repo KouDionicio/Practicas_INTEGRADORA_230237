@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091a32">
   <meta name="description" content="Documentación, diagramas y evidencias de las prácticas de la asignatura Integradora.">
   <title>Prácticas de la asignatura Integradora</title>
   <link rel="stylesheet" href="portal.css">
@@ -11,7 +12,7 @@
   <a class="skip" href="#contenido">Ir al contenido</a>
   <header class="site-header">
     <div class="frame header-inner">
-      <a class="brand" href="./">Integradora</a>
+      <a class="brand" href="./"><span aria-hidden="true">I</span>Integradora</a>
       <nav aria-label="Navegación principal">
         <a href="#practicas">Prácticas</a>
         <a href="#proyectos">Proyectos</a>
@@ -21,77 +22,83 @@
   </header>
   <main id="contenido">
     <section class="hero">
-      <div class="frame">
-        <p class="label repository">Practicas_INTEGRADORA_230237</p>
-        <h1>Prácticas de la asignatura Integradora</h1>
-        <p>Consulta los objetivos, la documentación y las evidencias de cada práctica. Explora los diagramas interactivos y el recorrido por el Congreso NEXT de la UTXJ.</p>
-        <a class="button" href="#practicas">Explorar prácticas</a>
+      <div class="frame hero-grid">
+        <div>
+          <p class="label repository">Practicas_INTEGRADORA_230237</p>
+          <h1>Prácticas de la asignatura Integradora</h1>
+          <p>Consulta los objetivos, la documentación y las evidencias de cada práctica. Explora los diagramas interactivos y el recorrido por el Congreso NEXT de la UTXJ.</p>
+          <a class="button" href="#practicas">Explorar prácticas <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="feature" href="flujo-lezhin.html">
+          <img src="assets/preview.png" width="1440" height="900" alt="Vista del diagrama de navegación móvil de Lezhin Comics">
+          <span>Flujo de pantallas de Lezhin Comics <b aria-hidden="true">↗</b></span>
+        </a>
       </div>
     </section>
     <section id="practicas" class="frame catalogue">
       <h2>Prácticas disponibles</h2>
       <div class="grid">
       <article class="card" id="practica-01">
-        <p class="label">Práctica 01</p>
+        <div class="card-top"><span class="card-icon" aria-hidden="true">📋</span><p class="label">Práctica <strong>01</strong></p></div>
         <h3>Metodología de Evaluación de la Materia</h3>
         <p class="objective">Conocer la metodología, la ponderación del trabajo y la evaluación de los temas de cada unidad.</p>
         <p>El enunciado y el registro académico se consultan en el README general.</p>
         <ul class="links">
-          <li><a href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/README.md#prácticas-realizadas">Consultar README en GitHub</a></li>
+          <li><a class="primary" href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/README.md#prácticas-realizadas">Consultar README en GitHub</a></li>
         </ul>
       </article>
       <article class="card" id="practica-02">
-        <p class="label">Práctica 02</p>
+        <div class="card-top"><span class="card-icon" aria-hidden="true">🏗️</span><p class="label">Práctica <strong>02</strong></p></div>
         <h3>Boceto de Arquitectura de Proyecto Integrador con Achify</h3>
         <p class="objective">Representar la arquitectura de una aplicación móvil con apoyo de Achify y Codex.</p>
         <p>El boceto muestra el cliente Flutter, la autenticación con Keycloak, la API FastAPI y las capas de datos.</p>
         <ul class="links">
           <li><a href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/Practica02/README.md">Consultar README en GitHub</a></li>
-          <li><a href="practica02/">Abrir diagrama de arquitectura</a></li>
+          <li><a class="primary" href="practica02/">Abrir diagrama de arquitectura</a></li>
           <li><a href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/Practica02/Evidencias%20-%20230237.pdf">Consultar evidencias en PDF</a></li>
           <li><a href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/Practica02/flutter-mobile-architecture.visual-check.1440x900.light.png">Ver captura del diagrama</a></li>
         </ul>
       </article>
       <article class="card" id="practica-03">
-        <p class="label">Práctica 03</p>
+        <div class="card-top"><span class="card-icon" aria-hidden="true">📊</span><p class="label">Práctica <strong>03</strong></p></div>
         <h3>Business Model Canvas de Lezhin Comics</h3>
         <p class="objective">Elaborar y revisar un Business Model Canvas mediante un prompt para Codex y Achify.</p>
         <p>El modelo organiza nueve bloques de negocio y señala las afirmaciones clasificadas como comprobadas o inferencias.</p>
         <ul class="links">
           <li><a href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/Practica03/README.md">Consultar README en GitHub</a></li>
-          <li><a href="practica03/">Abrir Canvas interactivo</a></li>
+          <li><a class="primary" href="practica03/">Abrir Canvas interactivo</a></li>
           <li><a href="lezhin-business-model-canvas.visual-check.html">Consultar revisión visual</a></li>
           <li><a href="lezhin-business-model-canvas.architecture.json">Ver modelo JSON</a></li>
         </ul>
       </article>
       <article class="card" id="practica-04">
-        <p class="label">Práctica 04</p>
+        <div class="card-top"><span class="card-icon" aria-hidden="true">🪐</span><p class="label">Práctica <strong>04</strong></p></div>
         <h3>Business Model Canvas de Órbita Kids</h3>
         <p class="objective">Representar los nueve bloques del modelo de negocio del proyecto integrador.</p>
         <p>El README explica el proceso con Achify y documenta la versión gratuita y las licencias escolares como hipótesis.</p>
         <ul class="links">
           <li><a href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/Practica04/README.md">Consultar README en GitHub</a></li>
-          <li><a href="https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/ModelBusinesCanvas/">Abrir Canvas en Órbita Kids</a></li>
+          <li><a class="primary" href="https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/ModelBusinesCanvas/">Abrir Canvas en Órbita Kids</a></li>
         </ul>
       </article>
       <article class="card" id="practica-05">
-        <p class="label">Práctica 05</p>
+        <div class="card-top"><span class="card-icon" aria-hidden="true">👥</span><p class="label">Práctica <strong>05</strong></p></div>
         <h3>Diagrama de Roles de Usuario</h3>
         <p class="objective">Relacionar los perfiles de Órbita Kids con sus responsabilidades y funcionalidades.</p>
         <p>La consigna pide identificar al menos cinco funcionalidades. El README recoge los ejemplos del estudiante y el docente.</p>
         <ul class="links">
           <li><a href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/Practica05/README.md">Consultar README en GitHub</a></li>
-          <li><a href="https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/DiagramaRolesUsuario/">Abrir diagrama en Órbita Kids</a></li>
+          <li><a class="primary" href="https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/DiagramaRolesUsuario/">Abrir diagrama en Órbita Kids</a></li>
         </ul>
       </article>
       <article class="card" id="practica-06">
-        <p class="label">Práctica 06</p>
+        <div class="card-top"><span class="card-icon" aria-hidden="true">📱</span><p class="label">Práctica <strong>06</strong></p></div>
         <h3>Diagrama de Secuencia de Pantallas (Sketches) de Aplicación Móvil con 2 Roles de una Aplicación Elegida</h3>
         <p class="objective">Modelar la navegación móvil de Lezhin Comics con al menos dos roles y 15 pantallas.</p>
         <p>La propuesta interactiva incluye 23 pantallas para lector y creador. El inventario de bocetos documenta por separado los recorridos de lector y administrador.</p>
         <ul class="links">
           <li><a href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/Practica06/README.md">Consultar README en GitHub</a></li>
-          <li><a href="flujo-lezhin.html">Explorar flujo de 23 pantallas</a></li>
+          <li><a class="primary" href="flujo-lezhin.html">Explorar flujo de 23 pantallas</a></li>
           <li><a href="practica06/">Explorar bocetos de lector y administrador</a></li>
           <li><a href="assets/preview.png">Ver captura del flujo</a></li>
           <li><a href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/Practica06/diagramas/diagrama_secuencia_pantallas.md">Consultar diagrama Mermaid</a></li>
@@ -99,13 +106,13 @@
         </ul>
       </article>
       <article class="card" id="practica-07">
-        <p class="label">Práctica 07</p>
+        <div class="card-top"><span class="card-icon" aria-hidden="true">🗓️</span><p class="label">Práctica <strong>07</strong></p></div>
         <h3>Línea del Tiempo de la Conferencia Next UTXJ</h3>
         <p class="objective">Crear una línea del tiempo que muestre las conferencias de la última semana de noviembre.</p>
         <p>El recorrido del 2º Congreso NEXT reúne 25 actividades del 23 al 27 de noviembre de 2026 e incluye filtros, favoritas y notas.</p>
         <ul class="links">
           <li><a href="https://github.com/KouDionicio/Practicas_INTEGRADORA_230237/blob/main/LineaTiempo/README.md">Consultar README en GitHub</a></li>
-          <li><a href="linea-tiempo/">Abrir línea del tiempo</a></li>
+          <li><a class="primary" href="linea-tiempo/">Abrir línea del tiempo</a></li>
         </ul>
       </article>
       </div>
