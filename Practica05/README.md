@@ -58,6 +58,21 @@ Para cada rol se deberá incluir:
 > Los roles deberán ser definidos de acuerdo con las necesidades reales del Proyecto Integrador.
 
 ---
+El diagrama de roles permite visualizar los perfiles que interactuarán con Órbita Kids y las responsabilidades que tendrá cada uno dentro de la plataforma.
+
+<div align="center">
+
+[Diagrama de Roles de usuario](https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/DiagramaRolesUsuario/)
+
+[Abrir el diagrama interactivo de roles de usuario](https://obedguzmanguz.github.io/Orbita_Kids/Documentacion/DiagramaRolesUsuario/)
+
+</div>
+
+Los roles deben diferenciar los permisos de cada perfil. Por ejemplo, el estudiante realiza actividades y consulta su propio progreso, mientras que el docente administra sus grupos y revisa los resultados correspondientes.
+
+Los permisos definitivos deberán coincidir con la implementación de la aplicación y las reglas de acceso del backend.
+
+---
 
 ## Funcionalidades Principales
 

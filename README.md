@@ -25,7 +25,9 @@ Este repositorio concentra las practicas, evidencias y productos desarrollados d
 |---:|---|---|---:|---|
 | 01 | Metodologia de Evaluacion de la Materia | El estudiante conocera la metodologia, ponderacion de trabajo y evaluacion de los temas de cada unidad de la materia.. | 5 | Completada |
 | 02 | Boceto de Arquitectura de Proyecto Integrador con Achify | Las y los estudiantes realizaran la instalacion y configuracion del agente de modelado arquitectonico denominado Achify, con interaccion con la inteligencia artificial de Codex. | 24 | Completada |
-| 03 | [Business Model Canvas de Lezhin Comics](Practica03/README.md) | El estudiante realizara un prompt para solicitar el modelo Business Canvas de una herramienta multiplataforma de uso cotidiano, revisara el resultado, mejorara el prompt y documentara el proceso. | 10 | En proceso |
+| 03 | [Business Model Canvas de Lezhin Comics](Practica03/README.md) | El estudiante realizara un prompt para solicitar el modelo Business Canvas de una herramienta multiplataforma de uso cotidiano, revisara el resultado, mejorara el prompt y documentara el proceso. | 10 | Finalizada |
+| 04 | [Business Model Canvas de Orbita Kids](Practica04/README.md) | El estudiante realizara un prompt para solicitar el modelo Business Canvas de Orbita Kids | 20|Finalizada|
+| 05 | [Diagrama de Roles de Usuario](Practica05/README.md) | El estudiante realizara un prompt para solicitar el modelo Business Canvas de una herramienta multiplataforma de uso cotidiano, revisara el resultado, mejorara el prompt y documentara el proceso. | 15 | Finalizada |
 
 ## Publicacion
 
